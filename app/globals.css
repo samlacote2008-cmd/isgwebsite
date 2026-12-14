@@ -28,6 +28,8 @@ html,
 body {
   background: var(--background);
   color: var(--foreground);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -47,9 +49,218 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-.footer-lift {
-  /* Space under the studio block, so it sits higher than the viewport edge. */
-  height: clamp(4.5rem, 14dvh, 8.5rem);
+.studio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0 0.85rem 0.65rem;
+  color: #000;
+}
+
+.night .studio-stack {
+  color: #fff;
+}
+
+.studio-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.studio-name img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.studio-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.4rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: -0.011em;
+}
+
+.studio-on {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  white-space: nowrap;
+}
+
+.studio-on img {
+  width: 0.95em;
+  height: 0.95em;
+  object-fit: contain;
+}
+
+.scene-banner {
+  position: relative;
+  height: clamp(12.5rem, 28dvh, 16rem);
+  margin: 0 0.85rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.stat-card {
+  position: absolute;
+  z-index: 2;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  width: min(20rem, 84%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.1rem;
+  margin: 0;
+  padding: 0.75rem 1rem 0.65rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: rgb(18 16 14 / 62%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 42%), transparent);
+  pointer-events: none;
+}
+
+.stat-card dd {
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stat-card dt {
+  margin-top: 0.22rem;
+  color: rgb(255 255 255 / 68%);
+  font-size: 0.64rem;
+  line-height: 1.2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat-card {
+    transition: opacity 420ms ease;
+  }
+
+  .stat-card:hover {
+    opacity: 0;
+  }
+}
+
+.scene-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.85rem 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+.scene-links a {
+  color: inherit;
+  transition: opacity 150ms ease;
+}
+
+.scene-links a:hover {
+  opacity: 0.7;
+}
+
+@media (min-width: 640px) {
+  .studio-stack {
+    padding-inline: 1.25rem;
+  }
+
+  .scene-banner {
+    height: clamp(13rem, 28dvh, 17rem);
+    margin-inline: 1.25rem;
+    border-radius: 1.5rem;
+  }
+
+  .stat-card {
+    right: 0.75rem;
+    bottom: 0.7rem;
+    width: min(44rem, 80%);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.3rem 1.5rem;
+    padding: 0.85rem 1.25rem 0.75rem;
+  }
+
+  .stat-card dd {
+    font-size: 1.45rem;
+  }
+
+  .stat-card dt {
+    font-size: 0.68rem;
+  }
+
+  .scene-links {
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem 0.95rem;
+    font-size: 0.875rem;
+  }
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.landscape img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  opacity: 0;
+  animation: landscape-crossfade 18s infinite;
+}
+
+.landscape img:nth-child(1) { animation-delay: 0s; }
+.landscape img:nth-child(2) { animation-delay: 6s; }
+.landscape img:nth-child(3) { animation-delay: 12s; }
+
+@keyframes landscape-crossfade {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  28% { opacity: 1; }
+  39% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landscape img {
+    animation: none;
+    opacity: 0;
+  }
+
+  .landscape img:first-child {
+    opacity: 1;
+  }
+
+  .stat-card {
+    transition: none;
+  }
 }
 
 .hero-slot {
@@ -75,8 +286,8 @@ button:focus-visible {
     padding-block: 0;
   }
 
-  .footer-lift {
-    height: 1rem;
+  .scene-banner {
+    height: 11.5rem;
   }
 }
 
@@ -84,7 +295,8 @@ button:focus-visible {
   position: relative;
   flex: none;
   /* Size the canvas and projection together, reserving room for both label rows. */
-  width: min(0.75 * min(clamp(510px, 51vw, 700px), 100cqw), (100cqh - 90px) * 5 / 3);
+  width: min(0.75 * min(clamp(16rem, 92cqw, 700px), 100cqw), (100cqh - 90px) * 5 / 3);
+  max-width: 100%;
   aspect-ratio: 5 / 3;
 }
 

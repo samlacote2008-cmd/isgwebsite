@@ -3,12 +3,13 @@
 import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { DotField } from "@/components/dot-field";
 
-const GROUP = "https://www.roblox.com/groups/8404173/Illuminate-Studios-Games";
+const STORE = "https://www.roblox.com/games/18905872211/Tech-Store-Empire";
 const JET = "https://www.roblox.com/games/7328022396/JET-Mini-Airport-Tycoon";
+const GROUP = "https://www.roblox.com/groups/8404173/Illuminate-Studios-Games";
 const LINKEDIN = "https://www.linkedin.com/company/illuminate-studios-games";
 
 const links = [
-  { href: GROUP, label: "Tech Store Empire" },
+  { href: STORE, label: "Tech Store Empire" },
   { href: JET, label: "Mini Airport Tycoon" },
   { href: GROUP, label: "Roblox" },
   { href: LINKEDIN, label: "LinkedIn" },
@@ -90,7 +91,7 @@ export function Home() {
 
   return (
     <div className={night ? "night bg-background text-foreground" : "bg-background text-foreground"}>
-      <div className="flex h-dvh flex-col">
+      <div className="flex h-dvh w-full min-w-0 max-w-full flex-col overflow-x-clip">
         <header className="theme-switch flex h-21 shrink-0 justify-end px-3.5 pt-2.5 md:h-22 md:px-6.5 md:pt-3.5">
           <button
             type="button"
@@ -109,74 +110,63 @@ export function Home() {
           <DotField night={night} />
         </div>
 
-        <footer className="flex shrink-0 flex-col gap-4 px-4 pb-4 pt-3 sm:px-8 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-5">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2.5">
+        <div className="studio-stack shrink-0">
+          <p className="studio-name">
+            <img
+              src={night ? "/brand/mark.png" : "/brand/mark-dark.png"}
+              alt=""
+              width={18}
+              height={18}
+              draggable={false}
+            />
+            Illuminate Studios
+          </p>
+          <p className="studio-line">
+            <span>Independent game studio.</span>
+            <span className="studio-on">
+              Exclusively on
               <img
-                src={night ? "/brand/mark.png" : "/brand/mark-dark.png"}
-                alt=""
-                width={22}
-                height={22}
-                className="size-[22px] object-contain"
+                src={night ? "/brand/roblox-white.svg" : "/brand/roblox-black.svg"}
+                alt="Roblox"
+                width={14}
+                height={14}
                 draggable={false}
               />
-              <p className="text-sm">Illuminate Studios</p>
-            </div>
-            <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-sm text-muted">
-              <span>Independent game studio.</span>
-              <span className="inline-flex items-center gap-1">
-                Exclusively on
-                <span className="inline-flex size-[1.1em] shrink-0 translate-y-px items-center justify-center">
-                  <img
-                    src={night ? "/brand/roblox-white.svg" : "/brand/roblox-black.svg"}
-                    alt=""
-                    aria-label="Roblox"
-                    width={15}
-                    height={15}
-                    className="size-full object-contain"
-                    draggable={false}
-                  />
-                </span>
-              </span>
-            </p>
-            <dl className="mt-4 grid grid-cols-4 gap-x-2 gap-y-3 sm:gap-x-8">
-              <div className="min-w-0">
-                <dd className="text-base tracking-tight sm:text-lg">400k+</dd>
-                <dt className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">
-                  Peak Monthly Active Users
-                </dt>
-              </div>
-              <div className="min-w-0">
-                <dd className="text-base tracking-tight sm:text-lg">2M+</dd>
-                <dt className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">Play sessions</dt>
-              </div>
-              <div className="min-w-0">
-                <dd className="text-base tracking-tight sm:text-lg">33k</dd>
-                <dt className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">
-                  Community members
-                </dt>
-              </div>
-              <div className="min-w-0">
-                <dd className="text-base tracking-tight sm:text-lg">10k</dd>
-                <dt className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">Favorites</dt>
-              </div>
-            </dl>
+            </span>
+          </p>
+        </div>
+        <footer className="scene-banner shrink-0">
+          <div className="landscape" aria-hidden="true">
+            <img src="/hero/landscape-4.jpg" alt="" />
+            <img src="/hero/landscape-5.jpg" alt="" />
+            <img src="/hero/landscape-3.jpg" alt="" />
           </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            {links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="text-foreground/80 transition-colors hover:text-accent active:opacity-70"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+          <dl className="stat-card">
+            <div>
+              <dd>400k+</dd>
+              <dt>Peak Monthly Active Users</dt>
+            </div>
+            <div>
+              <dd>2M+</dd>
+              <dt>Play sessions</dt>
+            </div>
+            <div>
+              <dd>33k</dd>
+              <dt>Community members</dt>
+            </div>
+            <div>
+              <dd>10k</dd>
+              <dt>Favorites</dt>
+            </div>
+          </dl>
         </footer>
-        <div className="footer-lift shrink-0" aria-hidden="true" />
+        <nav className="scene-links shrink-0">
+          {links.map((link) => (
+            <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
+              {link.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </div>
   );
