@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --accent: #000000;
+  --muted: #5f5f5f;
+  color-scheme: light;
+}
+
+.night {
+  --background: #000000;
+  --foreground: #ffffff;
+  --accent: #ffffff;
+  --muted: #a3a3a3;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  accent-color: var(--accent);
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.footer-lift {
+  /* Space under the studio block, so it sits higher than the viewport edge. */
+  height: clamp(4.5rem, 14dvh, 8.5rem);
+}
+
+.hero-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 210px;
+  overflow: clip;
+  container-type: size;
+  padding-inline: clamp(0.5rem, 2vw, 2rem);
+  padding-block: clamp(0px, 7dvh - 44px, 28px) 20px;
+}
+
+@media (max-height: 580px) {
+  .theme-switch {
+    height: clamp(56px, 10dvh + 8px, 64px);
+    padding-top: 6px;
+  }
+
+  .hero-slot {
+    min-height: 202px;
+    padding-block: 0;
+  }
+
+  .footer-lift {
+    height: 1rem;
+  }
+}
+
+.dot-frame {
+  position: relative;
+  flex: none;
+  /* Size the canvas and projection together, reserving room for both label rows. */
+  width: min(0.75 * min(clamp(510px, 51vw, 700px), 100cqw), (100cqh - 90px) * 5 / 3);
+  aspect-ratio: 5 / 3;
+}
+
+.dot-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+}
+
+.dot-frame canvas:active {
+  cursor: grabbing;
+}
+
+.asset-labels,
+.asset-labels svg,
+.asset-labels li > span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.asset-labels {
+  opacity: 0;
+}
+
+.asset-labels[data-ready] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .asset-labels {
+    transition: opacity 360ms ease-out;
+  }
+}
+
+.asset-labels svg {
+  overflow: visible;
+}
+
+.asset-labels li > span {
+  inset: 0 auto auto 0;
+  width: max-content;
+  background: var(--background);
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  padding: 4px 9px;
+  font-size: clamp(11px, 1.1vw, 12px);
+  line-height: 16px;
+  letter-spacing: -0.01em;
+}
+
+.asset-labels span span {
+  color: var(--muted);
+}
+
+.asset-labels small {
+  display: block;
+  font-size: 11px;
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+}
